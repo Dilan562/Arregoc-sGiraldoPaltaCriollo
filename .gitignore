@@ -1,0 +1,14 @@
+# sbt / compilación
+target/
+project/target/
+project/project/
+.bsp/
+
+# IntelliJ IDEA (configuración local de cada uno)
+.idea/
+*.iml
+
+# Metals / VS Code
+.metals/
+.bloop/
+.vscode/
