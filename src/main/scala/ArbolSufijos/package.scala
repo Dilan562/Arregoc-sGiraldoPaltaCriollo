@@ -58,5 +58,12 @@ def adicionar(s: Seq[Char], t: Trie): Trie = {
             }
     }
 
+    def arbolDeSufijos(ss: Seq[Seq[Char]]): Trie = {
 
+        val vacio: Trie = Nodo(' ', false, Nil)
+        val sufijos = ss.flatMap(cola => (0 until cola.length).map(i => cola.drop(i)))
+        sufijos.foldLeft[Trie](vacio) { (t, cola) => adicionar(cola, t)}
+
+        
+    }
 } 
