@@ -26,8 +26,30 @@ def pertenece(s: Seq[Char], t: Trie): Boolean = {
             }
         case c +: resto => 
             t match {
-                case Nodo(_, _, hijos) => hijos.find(h => raiz(h) == c) 
-                case Hoja(_, _) => Nil
+                case Nodo(_, _, hijos) => hijos.find(h => raiz(h) == c) match {
+                    case Some(hijo) => pertenece(resto,hijo)
+                    case None => false
+                }
+                case Hoja(_, _) => false
             } 
     } 
 }
+
+def adicionar(s: Seq[Char], t: Trie): Trie = {
+    s match{
+        case Seq() =>
+            t match {
+                case Nodo(c, _, hijos) => Nodo(c, true, hijos)
+                case Hoja(c, _) => Hoja(c, true)
+            }
+
+        case c +: resto =>
+            t match{
+                case Nodo(
+                case Hoja
+                )
+            }
+    } 
+        
+
+} 
