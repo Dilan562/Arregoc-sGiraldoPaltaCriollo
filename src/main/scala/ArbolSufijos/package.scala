@@ -1,4 +1,6 @@
-abstract class Trie
+package object ArbolSufijos {
+
+abstract class Trie 
 
 case class Nodo(car:Char, marcada: Boolean, hijos:List[Trie]) extends Trie
 case class Hoja(car:Char, marcada: Boolean) extends Trie
@@ -45,25 +47,26 @@ def adicionar(s: Seq[Char], t: Trie): Trie = {
 
         case letra +: resto =>
             t match {
-
                 case Nodo(c, m, hijos) =>
-
                     hijos.find(h => raiz(h) == letra) match {
                         case Some(hijo) => Nodo(c, m, hijos.map(h => if (raiz(h) == letra) adicionar(resto, h) else h))
-
                         case None => Nodo(c, m, hijos :+ adicionar(resto, Hoja(letra, false)))
                     }
-
                 case Hoja(c, m) => Nodo(c, m, List(adicionar(resto, Hoja(letra, false))))
             }
     }
 
-    def arbolDeSufijos(ss: Seq[Seq[Char]]): Trie = {
+}
 
-        val vacio: Trie = Nodo(' ', false, Nil)
-        val sufijos = ss.flatMap(chain => (0 until chain.length).map(i => chain.drop(i)))
-        sufijos.foldLeft[Trie](vacio) { (t, cola) => adicionar(cola, t)}
 
         
-    }
-} 
+def arbolDeSufijos(ss: Seq[Seq[Char]]): Trie = {
+    val vacio: Trie = Nodo(' ', false, Nil)
+    val sufijos = ss.flatMap(chain => (0 until chain.length).map(i => chain.drop(i)))
+    sufijos.foldLeft[Trie](vacio) { (t, cola) => adicionar(cola, t)}
+    
+}
+
+        
+
+}
