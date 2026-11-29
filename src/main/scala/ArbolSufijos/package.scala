@@ -57,4 +57,6 @@ def adicionar(s: Seq[Char], t: Trie): Trie = {
                 case Hoja(c, m) => Nodo(c, m, List(adicionar(resto, Hoja(letra, false))))
             }
     }
-}
+
+
+} 
