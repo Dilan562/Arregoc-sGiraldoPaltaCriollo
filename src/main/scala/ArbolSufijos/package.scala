@@ -63,7 +63,11 @@ def adicionar(s: Seq[Char], t: Trie): Trie = {
 def arbolDeSufijos(ss: Seq[Seq[Char]]): Trie = {
     val vacio: Trie = Nodo(' ', false, Nil)
     val sufijos = ss.flatMap(chain => (0 until chain.length).map(i => chain.drop(i)))
-    sufijos.foldLeft[Trie](vacio) { (t, cola) => adicionar(cola, t)}
+    // val sufijos = for (chain <- ss; i <-(0 until chain.length)) yield chain.drop(i)
+    // traducida a for, dejo como comentario para que Sara lo implemente y se familiarize con el codigo de las sesiones que se perdio
+    sufijos.foldLeft[Trie](vacio) { (t, cola) => adicionar(cola, t)
+    
+    }
     
 }
 
