@@ -5,15 +5,17 @@ package object ReconstCadenas{
 
 
     def reconstruirCadenaIngenuo(n:Int,o: Oraculo): Seq[Char]={
-        def sigmaN(n:Int): Seq[Seq[Char]]={
-            for(x <- alfabeto; y <- sigmaN(n-1)) yield 
-
-        }
-
-        // hace falta caso base en la funcion auxiliar sigmaN y su yield
+        val vacua = Seq(Nil)
+        
+        def sigmaN(k:Int): Seq[Seq[Char]]={
+     
+            if (k<=0) vacua
+            else for(x <- alfabeto; y <- sigmaN(k-1)) yield x+: y
+            
+        } 
 
         (for(candidato <- sigmaN(n) if o(candidato)) yield candidato).headOption match{
-            case None => throw new IllegalArgumentException("longitud 0, cadena vacia")
+            case None => throw IllegalArgumentException("Se ingreso un elemento fuera del alfabeto o una cadena vacua")
             case Some(candidato) => candidato
         }
             
