@@ -10,6 +10,8 @@ package object ReconstCadenas{
 
         }
 
+        // hace falta caso base en la funcion auxiliar sigmaN y su yield
+
         (for(candidato <- sigmaN(n) if o(candidato)) yield candidato).headOption match{
             case None => throw new IllegalArgumentException("longitud 0, cadena vacia")
             case Some(candidato) => candidato
