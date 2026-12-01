@@ -2,10 +2,12 @@ import ArbolSufijos._
 import Oraculo._
 
 package object ReconstCadenas{
+    val vacua = Seq(Nil)
+    val SC0 = Seq[Seq[Nil]]
 
 
     def reconstruirCadenaIngenuo(n:Int,o: Oraculo): Seq[Char]={
-        val vacua = Seq(Nil)
+        
         
         def sigmaN(k:Int): Seq[Seq[Char]]={
      
@@ -24,6 +26,18 @@ package object ReconstCadenas{
     
 
     def reconstruirCadenaMejorado(n:Int,o: Oraculo): Seq[Char]={
+
+        def SCadenas(k:Int): Seq[Seq[Char]]={
+            
+            if (k<=0) SC0
+            else for(y <- SCadenas(k-1); x <- alfabeto; candidato = y:+ x if o(candidato)) yield candidato
+
+        } 
+
+        SCadenas(n).headOption match{
+            case None => throw new IllegalArgumentException("pendiente")
+            case Some(candidato) => candidato
+        }
 
 
     }
