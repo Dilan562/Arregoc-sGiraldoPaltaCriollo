@@ -50,7 +50,7 @@ package object ReconstCadenas{
         
             
             if (k <= 0) SC0
-            else if (k == 1) for(c <- alfabeto if o(c)) yield Seq(c) 
+            else if (k == 1) for(c <- alfabeto if o(Seq(c))) yield Seq(c) 
             else {
                 val HSCk = HalfCadenas(k/2)
                 for(x <- HSCk; y <- HSCk; candidato = x ++ y if o(candidato)) yield candidato
@@ -65,15 +65,27 @@ package object ReconstCadenas{
 
     }
 
-
+    def filtrar(SC: Seq[Seq[Char]], k: Int): Seq[Seq[Char]] =
+        for (s1 <- SC; s2 <- SC; s = s1 ++ s2 if s.sliding(k).forall(w => SC.contains(w))) yield s
+    
     def reconstruirCadenaTurboMejorada(n:Int,o: Oraculo): Seq[Char]={
-
-
+        def candidatas(k: Int): Seq[Seq[Char]] = {
+            if (k <= 0) SC0
+            else if (k == 1) for (c <- alfabeto if o(Seq(c))) yield Seq(c)
+            else {
+                val mitad = candidatas(k / 2)
+                for (s <- filtrar(mitad, k / 2) if o(s)) yield s
+            }
+        }
+            candidatas(n).headOption match {
+                case None => vacua
+                case Some(s) => s
+            }   
+            
     }
 
 
     def reconstruirCadenaTurboAcelerada(n:Int,o: Oraculo): Seq[Char]={
-
-
+        ???
     }
 }
