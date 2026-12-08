@@ -4,9 +4,6 @@ import Oraculo._
 import ArbolSufijos._
 
 package object ReconstCadenasPar {
-  // Ahora versiones paralelas
-
-  package object ReconstCadenasPar {
 
   def reconstruirCadenaIngenuoPar(umbral: Int)(n: Int, o: Oraculo): Seq[Char] = {
     val SC0: Seq[Seq[Char]] = Seq(Seq())
@@ -28,37 +25,45 @@ package object ReconstCadenasPar {
   }
     paralelizar(sigmaN(n).toVector).getOrElse(Seq())
 }
-}
-  def reconstruirCadenaMejoradoPar(umbral: Int)(n: Int, o: Oraculo): Seq[Char] = {
-    // recibe la longitud de la secuencia que hay que reconstruir (n), y un oraculo para esa secuencia
-    // y devuelve la secuencia reconstruida
-    // Usa la propiedad de que si s=s1++s2 entonces s1 y s2 tambien son subsecuencias de s
-    // Usa paralelismo de tareas y/o datos
-    ???
+  def reconstruirCadenaMejoradaPar(umbral: Int)(n: Int, o: Oraculo): Seq[Char] = {
+    val SC0: Seq[Seq[Char]] = Seq(Seq())
+
+    def extender(sc: Seq[Seq[Char]]): Seq[Seq[Char]] =
+      if (sc.length > umbral) {
+        val (izq, der) = sc.splitAt(sc.length / 2)
+        val (r1, r2) = parallel(extender(izq), extender(der))
+        r1 ++ r2 }
+      else for(y <- sc ; x <- alfabeto; candidato = y :+ x if o(candidato)) yield candidato
+
+    def candidatas(k: Int): Seq[Seq[Char]] =
+      if (k <= 0) SC0
+      else extender(candidatas(k - 1))
+
+    candidatas(n).headOption.getOrElse(Seq())
   }
 
   def reconstruirCadenaTurboPar(umbral: Int)(n: Int, o: Oraculo): Seq[Char] = {
-    // recibe la longitud de la secuencia que hay que reconstruir (n, potencia de 2), y un oraculo para esa secuencia
-    // y devuelve la secuencia reconstruida
-    // Usa la propiedad de que si s=s1++s2 entonces s1 y s2 tambien son subsecuencias de s
-    // Usa paralelismo de tareas y/o datos
-    ???
-  }
+    val SC0: Seq[Seq[Char]] = Seq(Seq())
 
-  def reconstruirCadenaTurboMejoradaPar(umbral: Int)(n: Int, o: Oraculo): Seq[Char] = {
-    // recibe la longitud de la secuencia que hay que reconstruir (n, potencia de 2), y un oraculo para esa secuencia
-    // y devuelve la secuencia reconstruida
-    // Usa la propiedad de que si s=s1++s2 entonces s1 y s2 tambien son subsecuencias de s
-    // Usa paralelismo de tareas y/o datos
-    ???
-  }
 
-  def reconstruirCadenaTurboAceleradaPar(umbral: Int)(n: Int, o: Oraculo): Seq[Char] = {
-    // recibe la longitud de la secuencia que hay que reconstruir (n, potencia de 2), y un oraculo para esa secuencia
-    // y devuelve la secuencia reconstruida
-    // Usa la propiedad de que si s=s1++s2 entonces s1 y s2 tambien son subsecuencias de s
-    // Usa arboles de sufijos para guardar Seq[Seq[Char]]
-    // Usa paralelismo de tareas y/o datos
-    ???
+    def combinar(xs: Seq[Seq[Char]], previo: Seq[Seq[Char]]): Seq[Seq[Char]] =
+      if (xs.length > umbral) {
+        val (izq, der) = xs.splitAt(xs.length / 2)
+        val (r1, r2)   = parallel(combinar(izq,previo), combinar(der,previo))
+        r1 ++ r2
+      } else {
+        for(x <- xs; y <- previo; candidato = x ++ y if o(candidato)) yield candidato
+      }
+
+
+    def candidatas(k: Int): Seq[Seq[Char]] =
+      if (k <= 0) SC0
+      else if (k == 1) for (c <- alfabeto if o(Seq(c))) yield Seq(c)
+      else {
+        val previo = candidatas(k / 2)
+        combinar(previo, previo)
+      }
+
+    candidatas(n).headOption.getOrElse(Seq())
   }
 }
